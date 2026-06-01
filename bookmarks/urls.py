@@ -13,6 +13,7 @@ from bookmarks.views import settings as settings_views
 from bookmarks.views import tags as tags_views
 from bookmarks.views import toasts as toasts_views
 from bookmarks.views.custom_css import custom_css as custom_css_view
+from bookmarks.views.custom_js import custom_js as custom_js_view
 from bookmarks.views.health import health as health_view
 from bookmarks.views.manifest import manifest as manifest_view
 from bookmarks.views.opensearch import opensearch as opensearch_view
@@ -113,6 +114,8 @@ urlpatterns = [
     path("manifest.json", manifest_view, name="manifest"),
     # Custom CSS
     path("custom_css", custom_css_view, name="custom_css"),
+    # Custom JS
+    path("custom_js", custom_js_view, name="custom_js"),
     # OpenSearch
     path("opensearch.xml", opensearch_view, name="opensearch"),
 ]

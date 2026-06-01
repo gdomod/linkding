@@ -446,6 +446,8 @@ class UserProfile(models.Model):
     permanent_notes = models.BooleanField(default=False, null=False)
     custom_css = models.TextField(blank=True, null=False)
     custom_css_hash = models.CharField(blank=True, null=False, max_length=32)
+    custom_js = models.TextField(blank=True, null=False)
+    custom_js_hash = models.CharField(blank=True, null=False, max_length=32)
     auto_tagging_rules = models.TextField(blank=True, null=False)
     search_preferences = models.JSONField(default=dict, null=False)
     enable_automatic_html_snapshots = models.BooleanField(default=True, null=False)
@@ -466,6 +468,12 @@ class UserProfile(models.Model):
             ).hexdigest()
         else:
             self.custom_css_hash = ""
+        if self.custom_js:
+            self.custom_js_hash = hashlib.md5(
+                self.custom_js.encode("utf-8")
+            ).hexdigest()
+        else:
+            self.custom_js_hash = ""
         super().save(*args, **kwargs)
 
 

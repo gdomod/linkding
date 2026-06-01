@@ -39,6 +39,9 @@
             rel="stylesheet"
             type="text/css" />
     {% endif %}
+    {% if request.user_profile.custom_js %}
+      <script src="{% url 'linkding:custom_js' %}?hash={{ request.user_profile.custom_js_hash }}"></script>
+    {% endif %}
   </head>
   <body>
     <template id="content">{{ content|safe }}</template>
